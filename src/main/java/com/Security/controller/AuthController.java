@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.springframework.http.ResponseEntity;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -79,4 +80,5 @@ public class AuthController {
         userRepository.save(user);
         return ResponseEntity.ok("Utente registrato con successo");
     }
+   
 }

@@ -41,7 +41,7 @@ public class DataInitializer implements ApplicationRunner {
     	    });
 
 
-        // ↓↓↓ QUI metti username e password dell'admin ↓↓↓
+        //  QUI metti username e password dell'admin 
         if (!userRepository.existsByUsername("admin")) {
             User admin = new User();
             admin.setUsername("admin");                              // ← USERNAME
@@ -50,6 +50,6 @@ public class DataInitializer implements ApplicationRunner {
             admin.setRoles(Set.of(roleAdmin, roleUser));
             userRepository.save(admin);
         }
-        // ↑↑↑ solo qui, non altrove ↑↑↑
+       
     }
 }

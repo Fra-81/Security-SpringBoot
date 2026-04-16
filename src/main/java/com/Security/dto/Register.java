@@ -2,7 +2,7 @@ package com.Security.dto;
 
 import lombok.Data;
 
-@Data
+@Data 
 public class Register {
 	  private String username;
 	    private String email;
