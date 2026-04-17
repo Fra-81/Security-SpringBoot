@@ -29,7 +29,9 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         // Converte i ruoli del DB in GrantedAuthority per Spring
         List<GrantedAuthority> authorities = user.getRoles().stream()
-            .map(role -> new SimpleGrantedAuthority(role.getName()))
+            //.map(role -> new SimpleGrantedAuthority(role.getName()))
+        		//.map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
+        		.map(role -> new SimpleGrantedAuthority(role.getName().toUpperCase()))
             .collect(Collectors.toList());
 
         return new org.springframework.security.core.userdetails.User(

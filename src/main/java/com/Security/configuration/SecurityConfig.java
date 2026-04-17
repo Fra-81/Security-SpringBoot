@@ -1,4 +1,5 @@
 package com.Security.configuration;
+import org.springframework.http.HttpMethod;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,9 +39,15 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
+               // .anyRequest().permitAll()
                 //.requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                .requestMatchers("/api/user/**").authenticated()
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+              .requestMatchers("/api/user/**").authenticated()
+               .requestMatchers("/api/admin/**").hasRole("ADMIN")
+             //  .requestMatchers("/portate/**").hasRole("ADMIN")
+               .requestMatchers(HttpMethod.GET, "/portate/**").permitAll() // GET su /portate/** è pubblico
+               .requestMatchers(HttpMethod.POST,"/portate/**").hasRole("ADMIN") // POST, PUT, DELETE su /portate/** richiedono ADMIN
+               .requestMatchers(HttpMethod.PUT, "/portate/**").hasRole("ADMIN")
+               .requestMatchers(HttpMethod.DELETE, "/portate/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .sessionManagement(s ->
